@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\JobPosition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Faker;
 
@@ -15,13 +16,14 @@ class EmployeeFactory extends Factory
      *
      * @return array<string, mixed>
      */
+
+    
     
     public function definition(): array
     {
         $faker = Faker\Factory::create('uk_UA');
         return [
             'name' => fake()->name(),
-            'job' => fake()->jobTitle(),
             'phone_number' => $faker->e164PhoneNumber(),
             'email' => fake()->email(),
             'salary' => '$' . strval(rand(10, 100) * 1000)

@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\EmployeeJob;
+use App\Models\JobPosition;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +16,6 @@ return new class extends Migration
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('job');
             $table->string('phone_number');
             $table->string('email');
             $table->string('salary');

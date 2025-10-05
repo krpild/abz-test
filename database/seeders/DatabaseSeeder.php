@@ -3,7 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Employee;
+use App\Models\EmployeeJob;
+use App\Models\JobPosition;
 use App\Models\User;
+use GuzzleHttp\Promise\Create;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,7 +23,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-
-        Employee::factory(10)->create();
+        
+        EmployeeJob::factory(100)->create();
+        
     }
 }
