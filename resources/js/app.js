@@ -1,3 +1,3 @@
+import './../../vendor/power-components/livewire-powergrid/dist/powergrid';
 import './bootstrap';
 
-import './../../vendor/power-components/livewire-powergrid/dist/powergrid'

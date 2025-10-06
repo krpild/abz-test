@@ -8,29 +8,31 @@ use Illuminate\Validation\ValidationException;
 
 class SessionController extends Controller
 {
-    public function create() {
+    public function create()
+    {
         return view('vendor.adminlte.auth.login');
     }
 
-    public function store() {
+    public function store()
+    {
         $attributes = request()->validate(
-        [
-            'email' => ['required', 'email'],
-            'password' => ['required']
-        ]
-    );
+            [
+                'email' => ['required', 'email'],
+                'password' => ['required']
+            ]
+        );
 
-    if (! Auth::attempt($attributes)) {
-        throw ValidationException::withMessages([
-            'email' => 'Sorry, those credentials do not match.'
-        ]);
-    }
-    //regenerate the session token
-    request()->session()->regenerate();
-    return redirect('/');
+        if (! Auth::attempt($attributes)) {
+            throw ValidationException::withMessages([
+                'email' => 'Sorry, those credentials do not match.'
+            ]);
+        }
+        request()->session()->regenerate();
+        return redirect('/employees');
     }
 
-    public function destroy() {
+    public function destroy()
+    {
         Auth::logout();
 
         return redirect('/login');

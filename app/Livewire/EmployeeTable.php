@@ -20,7 +20,8 @@ final class EmployeeTable extends PowerGridComponent
     {
         return [
             PowerGrid::header()
-                ->showSearchInput(),
+                ->showSearchInput()
+                ->withoutLoading(),
             PowerGrid::footer()
                 ->showPerPage()
                 ->showRecordCount(),
@@ -74,7 +75,7 @@ final class EmployeeTable extends PowerGridComponent
                 ->sortable()
                 ->searchable(),
 
-            Column::action('Action')
+            Column::action('Action'),
         ];
     }
 
@@ -93,23 +94,11 @@ final class EmployeeTable extends PowerGridComponent
     public function actions(Employee $row): array
     {
         return [
-            Button::add('edit')
-                ->slot('Edit: '.$row->id)
-                ->id()
-                ->class('pg-btn-white dark:ring-pg-primary-600 dark:border-pg-primary-600 dark:hover:bg-pg-primary-700 dark:ring-offset-pg-primary-800 dark:text-pg-primary-300 dark:bg-pg-primary-700')
-                ->dispatch('edit', ['rowId' => $row->id])
-        ];
+        Button::add('edit')
+            ->id('edit-'.$row->id)
+            ->slot('Edit')
+            ->class('btn btn-sm btn-primary')
+            ->route('employee-edit', ['employee' => $row->id]),
+    ];
     }
-
-    /*
-    public function actionRules($row): array
-    {
-       return [
-            // Hide button edit for ID 1
-            Rule::button('edit')
-                ->when(fn($row) => $row->id === 1)
-                ->hide(),
-        ];
-    }
-    */
 }

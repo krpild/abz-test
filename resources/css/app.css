@@ -1,3 +1,5 @@
+@import './../../vendor/power-components/livewire-powergrid/dist/bootstrap5.css';
+
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -13,4 +15,3 @@
 /*resources/css/app.css*/
 
 /*resources/css/app.css*/
-@import './../../vendor/power-components/livewire-powergrid/dist/bootstrap5.css'
