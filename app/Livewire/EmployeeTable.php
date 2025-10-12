@@ -35,25 +35,29 @@ final class EmployeeTable extends PowerGridComponent
 
     public function relationSearch(): array
     {
-        return [];
+        return [
+            'employeeJob.jobPosition' => ['title']
+        ];
     }
 
     public function fields(): PowerGridFields
     {
         return PowerGrid::fields()
-            ->add('title', fn ($employee) => e($employee->employeeJob->jobPosition->title))
+            ->add('title', fn($employee) => e($employee->employeeJob->jobPosition->title))
             ->add('name')
-            ->add('salary')
+            ->add('salary', fn($employee) => e("$" . $employee->salary))
             ->add('phone_number')
             ->add('email')
+            ->add('employment_date')
             ->add('created_at');
-            
     }
 
     public function columns(): array
     {
         return [
-            Column::make('Title', 'title'),
+            Column::make('Title', 'title')
+                ->sortable()
+                ->searchable(),
 
             Column::make('Name', 'name')
                 ->sortable()
@@ -71,7 +75,7 @@ final class EmployeeTable extends PowerGridComponent
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Created at', 'created_at')
+            Column::make('Date of employment', 'employment_date')
                 ->sortable()
                 ->searchable(),
 
@@ -81,24 +85,23 @@ final class EmployeeTable extends PowerGridComponent
 
     public function filters(): array
     {
-        return [
-        ];
-    }
-
-    #[\Livewire\Attributes\On('edit')]
-    public function edit($rowId): void
-    {
-        $this->js('alert('.$rowId.')');
+        return [];
     }
 
     public function actions(Employee $row): array
     {
         return [
-        Button::add('edit')
-            ->id('edit-'.$row->id)
-            ->slot('Edit')
-            ->class('btn btn-sm btn-primary')
-            ->route('employee-edit', ['employee' => $row->id]),
-    ];
+            Button::add('edit')
+                ->id('edit-' . $row->id)
+                ->slot('Edit')
+                ->class('btn btn-sm btn-primary mx-1')
+                ->route('employee-edit', ['employee' => $row->id]),
+            Button::add('Delete')
+                ->id('delete-' . $row->id)
+                ->slot('Delete')
+                ->class('btn btn-sm btn-danger mx-1')
+                ->attributes(['data-target' => '#modalMin', 'data-toggle' => 'modal'])
+                ->dispatch('confirm-delete', [$row->id, $row->name])
+        ];
     }
 }

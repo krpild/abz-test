@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('phone_number');
             $table->string('email');
             $table->string('salary');
+            $table->string('employment_date');
             $table->timestamps();
         });
     }

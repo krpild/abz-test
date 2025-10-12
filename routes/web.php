@@ -7,10 +7,6 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
-Route::get('/employees', function () {
-    return view('employees');
-})->middleware('auth');
-
 Route::controller(SessionController::class)->group(function () {
     Route::get('/login','create')->name('login');
     Route::post('/login', 'store');
@@ -18,6 +14,8 @@ Route::controller(SessionController::class)->group(function () {
 });
 
 Route::controller(EmployeeController::class)->group(function() {
+    Route::get('/employees', 'index');
     Route::get('/employees/edit/{employee}', 'edit')->name('employee-edit');
     Route::get('/employees/create', 'create');
-});
+    Route::patch('/employees/edit/{employee}', 'update');
+})->middleware('auth');

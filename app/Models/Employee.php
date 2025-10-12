@@ -11,7 +11,7 @@ class Employee extends Model
     /** @use HasFactory<\Database\Factories\EmployeeFactory> */
     use HasFactory;
 
-    protected $fillable = ['employee_job_id', 'name', 'salary', 'phone_number', 'email'];
+    protected $fillable = ['employee_job_id', 'name', 'salary', 'phone_number', 'email', 'employment_date', 'updated', 'created'];
 
     protected $with = ['employeeJob'];
 

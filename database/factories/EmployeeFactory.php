@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\JobPosition;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Faker;
+use phpDocumentor\Reflection\PseudoTypes\LowercaseString;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Employee>
@@ -21,12 +22,13 @@ class EmployeeFactory extends Factory
     
     public function definition(): array
     {
-        $faker = Faker\Factory::create('uk_UA');
+        $lastName = fake()->lastName();
         return [
-            'name' => fake()->name(),
-            'phone_number' => $faker->e164PhoneNumber(),
-            'email' => fake()->email(),
-            'salary' => '$' . strval(rand(10, 100) * 1000)
+            'name' => fake()->firstName() . " " . $lastName,
+            'phone_number' => fake()->numerify('+380 (##) ### ## ##'),
+            'email' => strtolower($lastName) . "@gmail.com",
+            'salary' => strval(rand(10, 100)) . ",000",
+            'employment_date' => fake()->date('d.m.y'),
         ];
     }
 }
