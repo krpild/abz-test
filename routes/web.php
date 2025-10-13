@@ -17,5 +17,7 @@ Route::controller(EmployeeController::class)->group(function() {
     Route::get('/employees', 'index');
     Route::get('/employees/edit/{employee}', 'edit')->name('employee-edit');
     Route::get('/employees/create', 'create');
+    Route::post('/employees/create', 'store');
     Route::patch('/employees/edit/{employee}', 'update');
+    Route::delete('/employees/delete/{employee}', 'destroy');
 })->middleware('auth');

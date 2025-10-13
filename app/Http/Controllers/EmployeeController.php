@@ -25,17 +25,30 @@ class EmployeeController extends Controller
         return view('employees.create');
     }
 
+    public function destroy(Employee $employee)
+    {
+        $employee->employeeJob()->delete(); //add check later
+        $employee->delete();
+
+        return redirect('/employees');
+    }
+
+    public function store() 
+    {
+        return redirect('/employees');
+    }
+
     public function update(Employee $employee)
     {
+        //I got confused reading my own method, so don't mind the comments
         //validate
-
-        $validation = request()->validate([
+        request()->validate([
             'name' => 'required|min:2|max:256',
             'email' => ['required', Rule::email()
-            ->preventSpoofing()],
+                ->preventSpoofing()],
+            'job_position_id' => ['required'],
             'date' => ['required', Rule::date()->format('d.m.y')],
             'phone_number' => ['required', 'regex:/^\+[0-9]{3}\ \([0-9]{2}\)\ [0-9]{3}\ [0-9]{2}\ [0-9]{2}/u']
-
         ]);
 
         //Find job corresponding with employee
@@ -57,7 +70,7 @@ class EmployeeController extends Controller
             }
         } else { // if no corresponding job found create new employee job association
 
-            EmployeeJob::create([
+            $employeeJob = EmployeeJob::create([
                 'employee_id' => $employee->id,
                 'job_position_id' => request('job_position_id')
             ]);
@@ -66,11 +79,11 @@ class EmployeeController extends Controller
         $employee->update([
             'name' => request('name'),
             'phone_number' => request('phone_number'),
+            'job_position_id' => $employeeJob->id,
             'email' => request('email'),
             'salary' => request('salary')
         ]);
 
         return redirect('/employees');
     }
-
 }

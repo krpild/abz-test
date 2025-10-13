@@ -1,7 +1,7 @@
 @extends('adminlte::page')
 
 @section('content_header')
-    <h1>Employees</h1>
+    
 @stop
 
 @section('content')
@@ -18,7 +18,7 @@
     <script>
         document.addEventListener('confirm-delete', event => {
             document.getElementById("delete-name").innerHTML = "Are you sure you want to delete employee " + event.detail[1] + "?";
-            document.getElementById("delete-user").action = "delete/" + event.detail[0];
+            document.getElementById("delete-user").action = "employees/delete/" + event.detail[0];
         })
     </script>
 
