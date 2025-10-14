@@ -1,6 +1,9 @@
 @extends('components.layout')
 @section('title', 'Employees')
+@section('css')
+    <link rel="stylesheet" href="{{ asset('vendor/livewire-powergrid/powergrid.css') }}">
 
+@stop
 @section('content')
     <br>
     <div style="display:flex; width: 100%;">

@@ -24,11 +24,13 @@ class EmployeeFactory extends Factory
     {
         $lastName = fake()->lastName();
         return [
+            'photo' => 'placeholder.jpg',
             'name' => fake()->firstName() . " " . $lastName,
             'phone_number' => fake()->numerify('+380 (##) ### ## ##'),
             'email' => strtolower($lastName) . "@gmail.com",
-            'salary' => strval(rand(10, 100)) . ",000",
+            'salary' => rand(10, 100) * 1000,
             'employment_date' => fake()->date('d.m.y'),
+            'supervisor_id' => null
         ];
     }
 }

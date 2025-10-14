@@ -16,13 +16,16 @@
 @section('plugins.TempusDominusBs4', true)
 @section('plugins.KrajeeFileinput', true)
 @section('content')
+    <br>
+    <h1 style="font-family: source sans pro">Edit employee</h1>
+    <br>
     <div style="width: 50%; border-style: solid; border-width: 1px">
-        <form method="POST" action="/employees/edit/{{ $employee->id }}" style="margin: 2rem" autocomplete="off"
-            enctype="multipart/form-data">
+        <form id="update-form" method="POST" action="/employees/edit/{{ $employee->id }}" style="margin: 2rem"
+            autocomplete="off" enctype="multipart/form-data">
             @csrf
             @method('PATCH')
             <x-adminlte-input-file-krajee name="photo" id="photo" label="Set Profile Picture" preset-mode="avatar"
-                value="{{ asset('images/placeholder.jpg') }}" :config="[
+                value="{{ asset('images/' . $employee->photo) }}" :config="[
                     'showUpload' => false,
                     'showRemove' => false,
                     'showUpload' => true,
@@ -32,18 +35,20 @@
                     'allowedFileExtensions' => ['jpg', 'png'],
                     'maxFileSize' => 5120,
                     'initialPreviewAsData' => true,
-                    'initialPreview' => [asset('images/placeholder.jpg')],
-                    'initialPreviewConfig' => [['caption' => 'placeholder.jpg']],
+                    'initialPreview' => [asset('images/' . $employee->photo)],
+                    'initialPreviewConfig' => [['caption' => $employee->photo]],
                     'initialPreviewShowDelete' => false,
                     'fileActionSettings' => [
-                        
                         'showUpload' => false,
-                        'showZoom' => true, 
-                        'showDrag' => false, 
-                        'showRotate' => false, 
-                        'showDownload' => false, 
+                        'showZoom' => true,
+                        'showDrag' => false,
+                        'showRotate' => false,
+                        'showDownload' => false,
                     ],
                 ]" />
+            @if ($employee->photo)
+                <input type="hidden" name="avatar_existing" value="{{ $employee->photo }}">
+            @endif
             <span id="photo-error" style="color: red"></span>
             <x-adminlte-input label="Name" id="name" name="name" value="{{ $employee->name }}">
                 <x-slot name="bottomSlot" style="">
@@ -67,7 +72,7 @@
             <x-adminlte-input label="Email" type="email" id="email" name="email" value="{{ $employee->email }}" />
             <x-adminlte-input label="Salary" id="salary" name="salary" value="{{ $employee->salary }}" />
             @php
-                $employees = App\Models\Employee::without('employeeJob')->get();
+                $employees = App\Models\Employee::without('employeeJob')->where('level', '>', $employee->level)->get();
                 $employeeArray = [];
                 foreach ($employees as $e) {
                     $employeeArray[] = $e->name;
@@ -79,11 +84,13 @@
                 }
             @endphp
             <div class="autocomplete">
-                <x-adminlte-input style="width: 100%" label="Supervisor" id="supervisor" name="supervisor" />
+                <x-adminlte-input style="width: 100%" label="Supervisor" id="supervisor" name="supervisor"
+                    :value="old('supervisor') ??
+                        (App\Models\Employee::where('id', $employee->supervisor_id)->first()->name ?? '')" />
             </div>
 
             <x-adminlte-select label="Position" name="job_position_id" id="job_position_id">
-                <x-adminlte-options :options="$jobArray" disabled="1" empty-option="Select an option..."
+                <x-adminlte-options :options="$jobArray" empty-option="Select an option..."
                     selected="{{ $employee->employeeJob->job_position_id }}" />
             </x-adminlte-select>
             @php
@@ -95,11 +102,38 @@
                 :value="$employee->employment_date">
             </x-adminlte-input-date>
 
+            <div style="display:flex; width: 100%;">
+                <div class="mx-2" style="flex: 1;">
+                    <b>Created at:</b> {{ date('d.m.y', strtotime($employee->created_at)) }}
+                </div>
+                <div class="mx-4" style="flex: 1;">
+                    <b>Admin created ID:</b> {{ $employee->admin_created_id }}
+                </div>
+            </div>
+            <br>
+            <div style="display:flex; width: 100%;">
+                <div class="mx-2" style="flex: 1;">
+                    <b>Updated at:</b> {{ date('d.m.y', strtotime($employee->updated_at)) }}
+                </div>
+                <div class="mx-4" style="flex: 1;">
+                    <b>Admin updated ID:</b> {{ $employee->admin_updated_id }}
+                </div>
+            </div>
+            <br>
+            <div style="display:flex; width: 100%; flex: 1; justify-content:flex-end">
+                <div style="text-align: right">
 
-            <x-adminlte-button class="btn-flat" type="submit" label="Submit" theme="success" icon="fas fa-lg fa-save" />
-
+                    <x-adminlte-button style="width: 150px" class="btn-flat" type="submit" theme="secondary" label="Cancel"
+                        form="cancel" />
+                    <x-adminlte-button style="width: 150px" class="btn-flat" type="submit" label="Submit" theme="primary"
+                        label="Save" form="update-form" />
+                </div>
+            </div>
         </form>
     </div>
+    <form id="cancel" method="GET" action="/employees">
+        @csrf
+    </form>
 @stop
 
 @section('js')

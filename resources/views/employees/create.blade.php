@@ -16,8 +16,11 @@
 @section('plugins.TempusDominusBs4', true)
 @section('plugins.KrajeeFileinput', true)
 @section('content')
+    <br>
+    <h1 style="font-family: source sans pro">Create employee</h1>
+    <br>
     <div style="width: 50%; border-style: solid; border-width: 1px">
-        <form method="POST" action="/employees/create" style="margin: 2rem" autocomplete="off"
+        <form id="save-form" method="POST" action="/employees/create" style="margin: 2rem" autocomplete="off"
             enctype="multipart/form-data">
             @csrf
             <x-adminlte-input-file-krajee name="photo" id="photo" label="Set Profile Picture" preset-mode="avatar"
@@ -31,16 +34,15 @@
                     'allowedFileExtensions' => ['jpg', 'png'],
                     'maxFileSize' => 5120,
                     'fileActionSettings' => [
-                        
                         'showUpload' => false,
-                        'showZoom' => true, 
-                        'showDrag' => false, 
-                        'showRotate' => false, 
-                        'showDownload' => false, 
+                        'showZoom' => true,
+                        'showDrag' => false,
+                        'showRotate' => false,
+                        'showDownload' => false,
                     ],
                 ]" />
             <span id="photo-error" style="color: red"></span>
-            <x-adminlte-input label="Name" id="name" name="name" value="">
+            <x-adminlte-input label="Name" id="name" name="name" :value="old('name')">
                 <x-slot name="bottomSlot" style="">
                     <div style="width: 100%; display: flex; justify-content: flex-end">
                         <span class="text-sm text-gray" id="letters">
@@ -49,7 +51,7 @@
                 </x-slot>
             </x-adminlte-input>
             <x-adminlte-input type="tel" label="Phone number" id="phone_number" name="phone_number"
-                pattern="^\+380\s?\(\d{2}\)\s?\d{3}\s?\d{2}\s?\d{2}$" value="">
+                pattern="^\+380\s?\(\d{2}\)\s?\d{3}\s?\d{2}\s?\d{2}$" :value="old('phone_number')">
                 <x-slot name="bottomSlot" style="">
                     <div style="width: 100%; display: flex; justify-content: flex-end">
                         <span class="text-sm text-gray">
@@ -59,10 +61,10 @@
                 </x-slot>
             </x-adminlte-input>
 
-            <x-adminlte-input label="Email" type="email" id="email" name="email" value="" />
-            <x-adminlte-input label="Salary" id="salary" name="salary" value="" />
+            <x-adminlte-input label="Email" type="email" id="email" name="email" :value="old('email')" />
+            <x-adminlte-input label="Salary" id="salary" name="salary" :value="old('salary')" />
             @php
-                $employees = App\Models\Employee::without('employeeJob')->get();
+                $employees = App\Models\Employee::without('employeeJob')->where('level', '>', 1)->get();
                 $employeeArray = [];
                 foreach ($employees as $e) {
                     $employeeArray[] = $e->name;
@@ -74,12 +76,12 @@
                 }
             @endphp
             <div class="autocomplete">
-                <x-adminlte-input style="width: 100%" label="Supervisor" id="supervisor" name="supervisor" />
+                <x-adminlte-input style="width: 100%" label="Supervisor" id="supervisor" name="supervisor"
+                    :value="old('supervisor')" />
             </div>
 
             <x-adminlte-select label="Position" name="job_position_id" id="job_position_id">
-                <x-adminlte-options :options="$jobArray" disabled="1" empty-option="Select an option..."
-                    selected="" />
+                <x-adminlte-options :options="$jobArray" disabled="1" empty-option="Select an option..." :selected="old('job_position_id')" />
             </x-adminlte-select>
             @php
                 $config = [
@@ -87,14 +89,24 @@
                 ];
             @endphp
             <x-adminlte-input-date name="date" label="Date of employment" igroup-size="sm" :config="$config"
-                value="">
+                :value="old('date')">
             </x-adminlte-input-date>
 
 
-            <x-adminlte-button class="btn-flat" type="submit" label="Submit" theme="success" icon="fas fa-lg fa-save" />
+            <div style="display:flex; width: 100%; flex: 1; justify-content:flex-end">
+                <div style="text-align: right">
 
+                    <x-adminlte-button style="width: 150px" class="btn-flat" type="submit" theme="secondary" label="Cancel"
+                        form="cancel" />
+                    <x-adminlte-button style="width: 150px" class="btn-flat" type="submit" label="Submit" theme="primary"
+                        label="Save" form="save-form" />
+                </div>
+            </div>
         </form>
     </div>
+    <form id="cancel" method="GET" action="/employees">
+        @csrf
+    </form>
 @stop
 
 @section('js')

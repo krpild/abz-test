@@ -43,9 +43,12 @@ final class EmployeeTable extends PowerGridComponent
     public function fields(): PowerGridFields
     {
         return PowerGrid::fields()
-            ->add('title', fn($employee) => e($employee->employeeJob->jobPosition->title))
+            ->add('photo', fn($employee) => '<img src="' . asset("images/{$employee->photo}") . '" 
+          alt="photo"
+          style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">')
+            ->add('title', fn($employee) => e($employee->employeeJob->jobPosition->title ?? 'No job assigned'))
             ->add('name')
-            ->add('salary', fn($employee) => e("$" . $employee->salary))
+            ->add('salary', fn($employee) => e("$" . number_format($employee->salary, 2)))
             ->add('phone_number')
             ->add('email')
             ->add('employment_date')
@@ -55,15 +58,17 @@ final class EmployeeTable extends PowerGridComponent
     public function columns(): array
     {
         return [
-            Column::make('Title', 'title')
-                ->sortable()
-                ->searchable(),
+            Column::make('Photo', 'photo'),
 
             Column::make('Name', 'name')
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Salary', 'salary')
+            Column::make('Title', 'title')
+                ->sortable()
+                ->searchable(),
+
+            Column::make('Date of employment', 'employment_date')
                 ->sortable()
                 ->searchable(),
 
@@ -75,7 +80,7 @@ final class EmployeeTable extends PowerGridComponent
                 ->sortable()
                 ->searchable(),
 
-            Column::make('Date of employment', 'employment_date')
+            Column::make('Salary', 'salary')
                 ->sortable()
                 ->searchable(),
 
