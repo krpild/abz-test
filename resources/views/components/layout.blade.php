@@ -13,13 +13,4 @@
 
 @stop
 
-@section('js')
-    <script src="{{ asset('vendor/livewire-powergrid/powergrid.js') }}"></script>
-    <script>
-        document.addEventListener('confirm-delete', event => {
-            document.getElementById("delete-name").innerHTML = "Are you sure you want to delete employee " + event.detail[1] + "?";
-            document.getElementById("delete-user").action = "employees/delete/" + event.detail[0];
-        })
-    </script>
 
-@stop

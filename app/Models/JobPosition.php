@@ -8,7 +8,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class JobPosition extends Model
 {
+
     /** @use HasFactory<\Database\Factories\JobPositionFactory> */
+    protected $fillable = ['title', 'updated_at', 'admin_created_id', 'admin_updated_id'];
+
     use HasFactory;
 
     public function employeeJobs(): HasMany

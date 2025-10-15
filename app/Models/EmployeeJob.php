@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class EmployeeJob extends Model
 {
 
+
     protected $fillable = ['employee_id', 'job_position_id'];
     /** @use HasFactory<\Database\Factories\EmployeeJobFactory> */
 

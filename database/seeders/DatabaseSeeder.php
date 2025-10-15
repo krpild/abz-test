@@ -16,6 +16,13 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
+    private int $subordinateCount;
+
+    public function __construct()
+    {
+        $this->subordinateCount = (int) getenv('SUBORDINATES');
+    }
+
     public function run(): void
     {
         // User::factory(10)->create();
@@ -62,7 +69,7 @@ class DatabaseSeeder extends Seeder
     private function seedFourthLayer(User $user)
     {
         $supervisor = Employee::where('level', 5)->get();
-        $subordinates = Employee::factory(15)->create(
+        $subordinates = Employee::factory($this->subordinateCount)->create(
             [
                 'supervisor_id' => $supervisor->first()->id,
                 'level' => 4,
@@ -85,7 +92,7 @@ class DatabaseSeeder extends Seeder
     {
         $supervisors = Employee::where('level', 4)->get();
         foreach ($supervisors as $supervisor) {
-            $subordinates = Employee::factory(15)->create(
+            $subordinates = Employee::factory($this->subordinateCount)->create(
                 [
                     'supervisor_id' => $supervisor->id,
                     'level' => 3,
@@ -109,7 +116,7 @@ class DatabaseSeeder extends Seeder
     {
         $supervisors = Employee::where('level', 3)->get();
         foreach ($supervisors as $supervisor) {
-            $subordinates = Employee::factory(15)->create(
+            $subordinates = Employee::factory($this->subordinateCount)->create(
                 [
                     'supervisor_id' => $supervisor->id,
                     'level' => 2,
@@ -133,7 +140,7 @@ class DatabaseSeeder extends Seeder
     {
         $supervisors = Employee::where('level', 2)->get();
         foreach ($supervisors as $supervisor) {
-            $subordinates = Employee::factory(15)->create(
+            $subordinates = Employee::factory($this->subordinateCount)->create(
                 [
                     'supervisor_id' => $supervisor->id,
                     'level' => 1,

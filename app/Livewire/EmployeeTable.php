@@ -30,7 +30,18 @@ final class EmployeeTable extends PowerGridComponent
 
     public function datasource(): Builder
     {
-        return Employee::query();
+        $query = Employee::query()
+            ->with(['employeeJob.jobPosition']);
+
+        if ($this->sortField === 'title') {
+            $direction = $this->sortDirection === 'asc' ? 'ASC' : 'DESC';
+            $query->leftJoin('employee_jobs', 'employee_jobs.employee_id', '=', 'employees.id')
+                ->leftJoin('job_positions', 'job_positions.id', '=', 'employee_jobs.job_position_id')
+                ->orderByRaw("CASE WHEN job_positions.title IS NULL THEN 1 ELSE 0 END, job_positions.title {$direction}")
+                ->select('employees.*');
+        }
+
+        return $query;
     }
 
     public function relationSearch(): array
