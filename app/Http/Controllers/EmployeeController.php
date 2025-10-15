@@ -39,16 +39,20 @@ class EmployeeController extends Controller
         }
         $employeeId = $employee->id;
         $employeeLevel = $employee->level;
-        $employee->delete();
+        $count = Employee::where('level', $employeeLevel)->count();
+        if ($count > 1) {
+            $employee->delete();
 
-        if ($employeeLevel  < 5 && $employeeLevel  > 1) {
-            $subordinates = Employee::where('supervisor_id', $employeeId)->get();
-            $newSupervisor = Employee::where('level', $employeeLevel)->inRandomOrder()->first();
+            if ($employeeLevel  < 5 && $employeeLevel  > 1) {
+                $subordinates = Employee::where('supervisor_id', $employeeId)->get();
+                $newSupervisor = Employee::where('level', $employeeLevel)->inRandomOrder()->first();
 
-            foreach ($subordinates as $subordinate) {
-                $result = $subordinate->update(['supervisor_id' => $newSupervisor->id]);
+                foreach ($subordinates as $subordinate) {
+                    $subordinate->update(['supervisor_id' => $newSupervisor->id]);
+                }
             }
         }
+
 
         return redirect('/employees');
     }

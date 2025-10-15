@@ -15,19 +15,19 @@ Route::controller(SessionController::class)->group(function () {
 });
 
 Route::controller(EmployeeController::class)->group(function () {
-    Route::get('/employees', 'index');
-    Route::get('/employees/edit/{employee}', 'edit')->name('employee-edit');
-    Route::get('/employees/create', 'create');
-    Route::post('/employees/create', 'store');
-    Route::patch('/employees/edit/{employee}', 'update');
-    Route::delete('/employees/delete/{employee}', 'destroy');
-})->middleware('auth');
+    Route::get('/employees', 'index')->middleware('auth');
+    Route::get('/employees/edit/{employee}', 'edit')->name('employee-edit')->middleware('auth');
+    Route::get('/employees/create', 'create')->middleware('auth');
+    Route::post('/employees/create', 'store')->middleware('auth');
+    Route::patch('/employees/edit/{employee}', 'update')->middleware('auth');
+    Route::delete('/employees/delete/{employee}', 'destroy')->middleware('auth');
+});
 
 Route::controller(JobPositionController::class)->group(function () {
-    Route::get('/positions', 'index');
-    Route::get('/positions/create', 'create');
-    Route::post('/positions/create', 'store');
-    Route::get('/positions/edit/{jobPosition}', 'edit')->name('job-edit');
-    Route::patch('/positions/edit/{jobPosition}', 'update');
-    Route::delete('/positions/delete/{jobPosition}', 'destroy');
-})->middleware('auth');
+    Route::get('/positions', 'index')->middleware('auth');
+    Route::get('/positions/create', 'create')->middleware('auth');
+    Route::post('/positions/create', 'store')->middleware('auth');
+    Route::get('/positions/edit/{jobPosition}', 'edit')->name('job-edit')->middleware('auth');
+    Route::patch('/positions/edit/{jobPosition}', 'update')->middleware('auth');
+    Route::delete('/positions/delete/{jobPosition}', 'destroy')->middleware('auth');
+});
