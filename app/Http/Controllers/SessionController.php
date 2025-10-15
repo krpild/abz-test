@@ -35,6 +35,6 @@ class SessionController extends Controller
     {
         Auth::logout();
 
-        return redirect('/login');
+        return redirect('/');
     }
 }
