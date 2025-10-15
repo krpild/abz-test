@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 Route::controller(SessionController::class)->group(function () {
-    Route::get('/login', 'create')->name('login');
+    Route::get('/', 'create')->name('login');
     Route::post('/login', 'store');
     Route::post('/logout', 'destroy');
 });
